@@ -77,7 +77,8 @@ tags:
 - assertVisible:
     text: "(?s).*${output.expectedYears} years.*"
 
-# Saved cigarettes and time are each their own single-line Text → exact match
+# Saved cigarettes and time are each their own single-line Text.
+# Cigarettes match exactly; time is a regex that ignores the decimals.
 - assertVisible: "${output.expectedCigs}"
 - assertVisible: "${output.expectedTime}"
 
