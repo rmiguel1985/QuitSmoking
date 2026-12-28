@@ -2,20 +2,17 @@ package org.project.quitsmoking.features.overview.domain
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.periodUntil
 import kotlinx.datetime.toInstant
-import kotlinx.datetime.toLocalDateTime
 import org.project.quitsmoking.features.overview.domain.entities.OverviewModel
 import org.project.quitsmoking.features.overview.domain.entities.SavedTimeUnit
 import org.project.quitsmoking.features.overview.data.repository.IOverviewRepository
-import org.project.quitsmoking.utils.getSplitTime
+import org.project.quitsmoking.utils.quitDateTime
 import kotlin.math.roundToInt
 import kotlin.math.truncate
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
-import kotlin.time.Instant
 
 @OptIn(ExperimentalTime::class)
 class OverviewUseCase @OptIn(ExperimentalTime::class) constructor(
@@ -30,18 +27,7 @@ class OverviewUseCase @OptIn(ExperimentalTime::class) constructor(
 
             val currentZone = TimeZone.currentSystemDefault()
 
-            val stopSmokingDate = Instant.fromEpochMilliseconds(statistics.quitTimestamp)
-                .toLocalDateTime(TimeZone.currentSystemDefault())
-
-            val (stopSmokingHour, stopSmokingMinutes) = statistics.quitTime.getSplitTime()
-
-            val stopSmokingLocalDateTime = LocalDateTime(
-                year = stopSmokingDate.year,
-                month = stopSmokingDate.month,
-                day = stopSmokingDate.day,
-                hour = stopSmokingHour,
-                minute = stopSmokingMinutes
-            )
+            val stopSmokingLocalDateTime = quitDateTime(statistics.quitTimestamp, statistics.quitTime)
 
             val instant = clock.now()
             val quitInstant = stopSmokingLocalDateTime.toInstant(currentZone)
@@ -55,7 +41,7 @@ class OverviewUseCase @OptIn(ExperimentalTime::class) constructor(
             )
 
             OverviewModel(
-                date = stopSmokingDate.date.toString(),
+                date = stopSmokingLocalDateTime.date.toString(),
                 notSmokedSinceDays = periodSinceQuit.days.toString(),
                 notSmokedSinceMonths = periodSinceQuit.months.toString(),
                 notSmokedSinceYears = periodSinceQuit.years.toString(),

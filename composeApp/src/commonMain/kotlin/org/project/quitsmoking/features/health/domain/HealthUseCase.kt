@@ -2,11 +2,8 @@ package org.project.quitsmoking.features.health.domain
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
-import kotlinx.datetime.toLocalDateTime
 import org.project.quitsmoking.features.health.domain.model.HealthModel
 import org.project.quitsmoking.features.health.data.repository.IHealthRepository
 import org.project.quitsmoking.utils.HealthRecoveryConstants.BLOOD_PRESSURE
@@ -22,10 +19,9 @@ import org.project.quitsmoking.utils.HealthRecoveryConstants.LUNG_HAIRS
 import org.project.quitsmoking.utils.HealthRecoveryConstants.NICOTINE_WITHDRAWAL
 import org.project.quitsmoking.utils.HealthRecoveryConstants.SENSE_OF_SMELL
 import org.project.quitsmoking.utils.HealthRecoveryConstants.STROKE
-import org.project.quitsmoking.utils.getSplitTime
+import org.project.quitsmoking.utils.quitDateTime
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
-import kotlin.time.Instant
 
 @OptIn(ExperimentalTime::class)
 class HealthUseCase(
@@ -42,14 +38,7 @@ class HealthUseCase(
 
             val currentZone = TimeZone.currentSystemDefault()
 
-            val stopSmokingLocalDate = Instant.fromEpochMilliseconds(date)
-                .toLocalDateTime(currentZone)
-                .date
-
-            val (hours, minutes) = time.getSplitTime()
-            val stopSmokingLocalTime = LocalTime(hour = hours, minute = minutes)
-
-            val stopSmokingLocalDateTime = LocalDateTime(stopSmokingLocalDate, stopSmokingLocalTime)
+            val stopSmokingLocalDateTime = quitDateTime(date, time)
             val instant = clock.now()
 
             val quitInstant = stopSmokingLocalDateTime.toInstant(currentZone)

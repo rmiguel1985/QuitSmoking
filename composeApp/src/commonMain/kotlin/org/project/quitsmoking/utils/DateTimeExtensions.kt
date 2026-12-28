@@ -5,7 +5,13 @@ import androidx.compose.material3.TimePickerState
 import kotlin.OptIn
 import kotlin.time.Duration
 import kotlin.time.DurationUnit
+import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 import kotlin.time.toDuration
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 
 @OptIn(ExperimentalMaterial3Api::class)
 fun TimePickerState.toFormatedTime(): String {
@@ -21,4 +27,12 @@ fun String.getSplitTime(): Pair<Int, Int> {
     val time = splitTime.last().toIntOrNull()?: 0
 
     return hour to time
+}
+
+// The date picker saves midnight UTC, so the day must be read in UTC.
+@OptIn(ExperimentalTime::class)
+fun quitDateTime(dateMillis: Long, time: String): LocalDateTime {
+    val (hour, minute) = time.getSplitTime()
+    val date = Instant.fromEpochMilliseconds(dateMillis).toLocalDateTime(TimeZone.UTC).date
+    return LocalDateTime(date, LocalTime(hour, minute))
 }
