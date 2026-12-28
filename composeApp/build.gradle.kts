@@ -168,6 +168,9 @@ dependencies {
     debugImplementation(compose.uiTooling)
 }
 
+// West of UTC on purpose: catches quit dates read in local time.
+tasks.withType<Test>().configureEach { systemProperty("user.timezone", "America/New_York") }
+
 // BuildConfig
 buildkonfig {
     packageName = "org.project"

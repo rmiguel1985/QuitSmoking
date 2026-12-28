@@ -7,8 +7,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
 import org.project.quitsmoking.features.health.data.repository.IHealthRepository
@@ -40,7 +42,10 @@ class HealthUseCaseTest {
     @BeforeTest
     fun setUp() {
         repository = mock<IHealthRepository> {
-            every { getQuitDate() } returns flowOf(quitDate.toEpochMilliseconds())
+            // Saved as the date picker does: midnight UTC of the chosen day
+            every { getQuitDate() } returns flowOf(
+                LocalDate(2022, 11, 28).atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds()
+            )
             every { getQuitTime() } returns flowOf("23:00")
         }
 

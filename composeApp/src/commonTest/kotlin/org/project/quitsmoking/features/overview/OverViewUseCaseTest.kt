@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.toInstant
 import org.project.quitsmoking.features.overview.data.repository.IOverviewRepository
 import org.project.quitsmoking.features.overview.domain.OverviewUseCase
@@ -43,6 +44,7 @@ class OverViewUseCaseTest {
         useCase.getStatistics().test {
             val item = awaitItem()
 
+            assertEquals("2022-11-28", item.date)
             assertEquals("23:00", item.time)
             assertEquals(420, item.savedCigarettes)
             assertEquals(210.0, item.savedMoney)
@@ -199,7 +201,8 @@ class OverViewUseCaseTest {
         val repository = mock<IOverviewRepository> {
             every { statistics } returns flowOf(
                 SettingsModel(
-                    quitTimestamp = quit.toInstant(zone).toEpochMilliseconds(),
+                    // Saved as the date picker does: midnight UTC of the chosen day
+                    quitTimestamp = quit.date.atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds(),
                     quitTime = quit.toClockLabel(),
                     dailyCigaretteCount = dailyCigaretteCount,
                     minutesPerCigarette = minutesPerCigarette,
