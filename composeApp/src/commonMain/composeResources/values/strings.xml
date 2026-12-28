@@ -61,6 +61,10 @@
     <string name="settings_error_saving_cigarettes">Error saving number of cigarettes</string>
     <string name="settings_error_saving_time">Error saving time</string>
     <string name="settings_error_saving_date">Error saving date</string>
+    <string name="settings_success_saved_costs">Costs saved successfully</string>
+    <string name="settings_success_saved_cigarettes">Cigarettes saved successfully</string>
+    <string name="settings_success_saved_time">Time saved successfully</string>
+    <string name="settings_success_saved_date">Date saved successfully</string>
     <string name="settings_first_run_banner">To start using the app, please add your quit date, time, smoke habits, and costs.</string>
 
     <!-- Health Screen -->
