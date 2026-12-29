@@ -12,9 +12,22 @@ import org.project.quitsmoking.features.overview.domain.IOverviewUseCase
 import org.project.quitsmoking.features.overview.domain.entities.OverviewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class OverviewViewModelTest {
+
+    // Without this, viewModelScope runs on a background thread and can beat the initial value
+    @BeforeTest
+    fun setUp() = Dispatchers.setMain(StandardTestDispatcher())
+
+    @AfterTest
+    fun tearDown() = Dispatchers.resetMain()
 
     private val initialTestOverview = OverviewModel()
 
