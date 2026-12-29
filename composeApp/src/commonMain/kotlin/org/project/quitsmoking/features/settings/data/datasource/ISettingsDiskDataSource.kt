@@ -5,8 +5,7 @@ import kotlinx.coroutines.flow.Flow
 interface ISettingsDiskDataSource {
     suspend fun setQuitDate(date: Long): Result<Unit>
     suspend fun setQuitTime(time: String): Result<Unit>
-    suspend fun setDailyCigaretteCount(numberOfCigarettes: Int): Result<Unit>
-    suspend fun setMinutesPerCigarette(minutesPerCigarette: Int): Result<Unit>
+    suspend fun setSmokingHabits(cigarettesPerDay: Int, minutesPerCigarette: Int): Result<Unit>
     suspend fun setCigaretteCost(cost: Double): Result<Unit>
     fun getQuitDate(): Flow<Long>
     fun getQuitTime(): Flow<String>

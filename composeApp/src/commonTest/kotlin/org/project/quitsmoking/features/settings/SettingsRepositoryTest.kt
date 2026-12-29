@@ -85,44 +85,15 @@ class SettingsRepositoryTest {
         }
 
     @Test
-    fun `updateDailyCigaretteCount fun returns success and call data datasource with expected values only once`() =
-        runTest {
-            // Given
-            val testCount = 25
-            val expectedResult = Result.success(Unit)
-            everySuspend { diskDataSource.setDailyCigaretteCount(testCount) } returns expectedResult
+    fun `updateSmokingHabits passes both values to the data source once`() = runTest {
+        val expectedResult = Result.success(Unit)
+        everySuspend { diskDataSource.setSmokingHabits(25, 7) } returns expectedResult
 
-            // When
-            val result = repository.updateDailyCigaretteCount(testCount)
+        val result = repository.updateSmokingHabits(25, 7)
 
-            // Then
-            verifySuspend(VerifyMode.Companion.exactly(1)) {
-                diskDataSource.setDailyCigaretteCount(
-                    testCount
-                )
-            }
-            assertEquals(expectedResult, result)
-        }
-
-    @Test
-    fun `updateMinutesPerCigarette fun returns success and call data datasource with expected values only once`() =
-        runTest {
-            // Given
-            val testMinutes = 7
-            val expectedResult = Result.success(Unit)
-            everySuspend { diskDataSource.setMinutesPerCigarette(testMinutes) } returns expectedResult
-
-            // When
-            val result = repository.updateMinutesPerCigarette(testMinutes)
-
-            // Then
-            verifySuspend(VerifyMode.Companion.exactly(1)) {
-                diskDataSource.setMinutesPerCigarette(
-                    testMinutes
-                )
-            }
-            assertEquals(expectedResult, result)
-        }
+        verifySuspend(VerifyMode.Companion.exactly(1)) { diskDataSource.setSmokingHabits(25, 7) }
+        assertEquals(expectedResult, result)
+    }
 
     @Test
     fun `updateCigaretteCost fun returns success and call data datasource with expected values only once`() =

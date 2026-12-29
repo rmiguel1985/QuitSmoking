@@ -10,6 +10,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import org.project.quitsmoking.ui.theme.blueLink
 import org.project.quitsmoking.ui.theme.padding_16
+import org.project.quitsmoking.utils.AppLogger
+
 
 @Composable
 fun ClickableMail(
@@ -32,7 +34,9 @@ fun ClickableMail(
                 val encodedSubject = subject.replace(" ", "%20")
                 val encodedBody = body.replace(" ", "%20")
                 val uri = "mailto:$email?subject=$encodedSubject&body=$encodedBody"
-                uriHandler.openUri(uri)
+                // openUri throws when no app can send mail
+                runCatching { uriHandler.openUri(uri) }
+                    .onFailure { AppLogger.e(throwable = it) { "Could not open the mail app" } }
             }
             .padding(horizontal = padding_16)
     )

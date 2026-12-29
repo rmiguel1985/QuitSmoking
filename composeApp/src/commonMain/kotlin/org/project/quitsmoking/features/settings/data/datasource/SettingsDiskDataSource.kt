@@ -47,21 +47,16 @@ class SettingsDiskDataSource(private val dataStore: DataStore<Preferences>) :
         }
     }
 
-    override suspend fun setDailyCigaretteCount(numberOfCigarettes: Int): Result<Unit> =
-        runCatching {
-            dataStore.edit { preferences ->
-                preferences[CIGARETTES_PER_DAY] =
-                    numberOfCigarettes
-            }
+    // One edit, so both values are saved or neither is
+    override suspend fun setSmokingHabits(
+        cigarettesPerDay: Int,
+        minutesPerCigarette: Int,
+    ): Result<Unit> = runCatching {
+        dataStore.edit { preferences ->
+            preferences[CIGARETTES_PER_DAY] = cigarettesPerDay
+            preferences[MINUTES_PER_CIGARETTE] = minutesPerCigarette
         }
-
-    override suspend fun setMinutesPerCigarette(minutesPerCigarette: Int): Result<Unit> =
-        runCatching {
-            dataStore.edit { preferences ->
-                preferences[MINUTES_PER_CIGARETTE] =
-                    minutesPerCigarette
-            }
-        }
+    }
 
     override suspend fun setCigaretteCost(cost: Double): Result<Unit> = runCatching {
         dataStore.edit { preferences ->

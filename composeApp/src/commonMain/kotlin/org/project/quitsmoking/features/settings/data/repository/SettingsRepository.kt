@@ -30,11 +30,11 @@ class SettingsRepository(private val diskDataSource: ISettingsDiskDataSource) :
     override suspend fun updateQuitTime(time: String): Result<Unit> =
         diskDataSource.setQuitTime(time)
 
-    override suspend fun updateDailyCigaretteCount(numberOfCigarettes: Int): Result<Unit> =
-        diskDataSource.setDailyCigaretteCount(numberOfCigarettes)
-
-    override suspend fun updateMinutesPerCigarette(minutesPerCigarette: Int): Result<Unit> =
-        diskDataSource.setMinutesPerCigarette(minutesPerCigarette)
+    override suspend fun updateSmokingHabits(
+        cigarettesPerDay: Int,
+        minutesPerCigarette: Int,
+    ): Result<Unit> =
+        diskDataSource.setSmokingHabits(cigarettesPerDay, minutesPerCigarette)
 
     override suspend fun updateCigaretteCost(cost: Double): Result<Unit> =
         diskDataSource.setCigaretteCost(cost)

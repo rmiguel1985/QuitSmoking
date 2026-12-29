@@ -33,31 +33,17 @@ class SettingsViewModel(private val settingsUseCase: ISettingsUseCase) : ViewMod
         }
     }
 
-    fun setNumberOfCigarettes(cigs: Int) {
+    fun setSmokingHabits(cigarettesPerDay: Int, minutesPerCigarette: Int) {
         viewModelScope.launch {
             _uiStateSettings.value = UiStateSettings(isLoading = true)
-            settingsUseCase.setNumberOfCigarettes(cigs)
+            settingsUseCase.setSmokingHabits(cigarettesPerDay, minutesPerCigarette)
                 .onSuccess {
                     _uiStateSettings.update { UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_CIGARETTES) }
-                    AppLogger.d { "Time saved successfully" }
-                }
-                .onFailure { throwable ->
-                    _uiStateSettings.update { UiStateSettings(errorMessage = ErrorMessage.ERROR_SAVING_CIGARETTES) }
-                }
-        }
-    }
-
-    fun setCigarettesPerMinute(minutes: Int) {
-        viewModelScope.launch {
-            _uiStateSettings.value = UiStateSettings(isLoading = true)
-            settingsUseCase.seMinutesPerCigarette(minutes)
-                .onSuccess {
-                    _uiStateSettings.update { UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_CIGARETTES) }
-                    AppLogger.d { "Num of cigarettes saved successfully" }
+                    AppLogger.d { "Smoking habits saved successfully" }
                 }
                 .onFailure { throwable ->
                     AppLogger.e(throwable = throwable) {
-                        "Error saving cigarettes"
+                        "Error saving smoking habits"
                     }
                     _uiStateSettings.update { UiStateSettings(errorMessage = ErrorMessage.ERROR_SAVING_CIGARETTES) }
                 }

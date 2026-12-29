@@ -14,11 +14,11 @@ class SettingsUseCase(private val repository: ISettingsRepository) : ISettingsUs
     override suspend fun setTime(time: String): Result<Unit> =
         repository.updateQuitTime(time)
 
-    override suspend fun setNumberOfCigarettes(numberOfCigarettes: Int): Result<Unit> =
-        repository.updateDailyCigaretteCount(numberOfCigarettes)
-
-    override suspend fun seMinutesPerCigarette(minutesPerCigarette: Int): Result<Unit> =
-        repository.updateMinutesPerCigarette(minutesPerCigarette)
+    override suspend fun setSmokingHabits(
+        cigarettesPerDay: Int,
+        minutesPerCigarette: Int,
+    ): Result<Unit> =
+        repository.updateSmokingHabits(cigarettesPerDay, minutesPerCigarette)
 
     override suspend fun setCigaretteCost(cost: Double): Result<Unit> =
         repository.updateCigaretteCost(cost)

@@ -1,5 +1,7 @@
 package org.project.quitsmoking.features.settings
 
+import dev.mokkery.verify.VerifyMode
+import androidx.datastore.preferences.core.emptyPreferences
 import dev.mokkery.everySuspend
 import dev.mokkery.verifySuspend
 import org.project.quitsmoking.features.settings.data.datasource.SettingsDiskDataSource
@@ -149,31 +151,18 @@ class SettingsDiskDataSourceTest {
     }
 
     @Test
-    fun `setDailyCigaretteCount calls edit successfully`() = runTest {
-        // Given
-        val count = 10
-        everySuspend { dataStore.updateData(any()) } calls { preferencesOf(CIGARETTES_PER_DAY to count) }
+    fun `setSmokingHabits writes both values in a single edit`() = runTest {
+        var written = emptyPreferences()
+        everySuspend { dataStore.updateData(any()) } calls { (transform: suspend (Preferences) -> Preferences) ->
+            transform(emptyPreferences()).also { written = it }
+        }
 
-        // When
-        val result = dataSource.setDailyCigaretteCount(count)
+        val result = dataSource.setSmokingHabits(10, 5)
 
-        // Then
         assertTrue(result.isSuccess)
-        verifySuspend { dataStore.updateData(any()) }
-    }
-
-    @Test
-    fun `setMinutesPerCigarette calls edit successfully`() = runTest {
-        // Given
-        val mins = 5
-        everySuspend { dataStore.updateData(any()) } calls { preferencesOf(MINUTES_PER_CIGARETTE to mins) }
-
-        // When
-        val result = dataSource.setMinutesPerCigarette(mins)
-
-        // Then
-        assertTrue(result.isSuccess)
-        verifySuspend { dataStore.updateData(any()) }
+        assertEquals(10, written[CIGARETTES_PER_DAY])
+        assertEquals(5, written[MINUTES_PER_CIGARETTE])
+        verifySuspend(VerifyMode.exactly(1)) { dataStore.updateData(any()) }
     }
 
     @Test
