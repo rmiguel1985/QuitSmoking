@@ -196,7 +196,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.padding(vertical = padding_4))
             if (showDateDialog) {
                 DatePicker(
-                    initialDate = settings.quitTimestamp,
+                    initialDate = settings.quitTimestamp.takeIf { it != 0L },
                     onDismiss = { showDateDialog = false }
                 ) { date ->
                     viewModel.setDate(date)
@@ -221,8 +221,7 @@ fun SettingsScreen(
                     onSave = { cigs, minutes ->
                         showCigaretteDialog = false
                         AppLogger.i { "Saved: $cigs cig/day, $minutes min/cig" }
-                        viewModel.setNumberOfCigarettes(cigs)
-                        viewModel.setCigarettesPerMinute(minutes)
+                        viewModel.setSmokingHabits(cigs, minutes)
                     }
                 )
             }
