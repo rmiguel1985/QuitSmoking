@@ -12,9 +12,22 @@ import org.project.quitsmoking.features.health.domain.model.HealthModel
 import org.project.quitsmoking.features.health.ui.HealthViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class HealthViewModelTest {
+
+    // Without this, viewModelScope runs on a background thread and can beat the initial value
+    @BeforeTest
+    fun setUp() = Dispatchers.setMain(StandardTestDispatcher())
+
+    @AfterTest
+    fun tearDown() = Dispatchers.resetMain()
     private val initialHealthRecovery =
         HealthModel()
 
