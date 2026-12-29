@@ -70,9 +70,9 @@ class HealthUseCaseTest {
     }
 
     @Test
-    fun `returns full progress for blood pressure after 21 minutes`() = runTest {
+    fun `returns full progress for blood pressure after 20 minutes`() = runTest {
         // Given
-        val now = quitDate.plus(21, DateTimeUnit.MINUTE, zone)
+        val now = quitDate.plus(20, DateTimeUnit.MINUTE, zone)
         every { clock.now() } returns now // Define the specific time for this test
 
         // When
