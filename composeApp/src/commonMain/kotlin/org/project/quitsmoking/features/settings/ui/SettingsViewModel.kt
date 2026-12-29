@@ -14,12 +14,13 @@ import org.project.quitsmoking.utils.AppLogger
 
 class SettingsViewModel(private val settingsUseCase: ISettingsUseCase) : ViewModel() {
 
+    // Each save resets this first, so the same message can show again
     private val _uiStateSettings = MutableStateFlow(UiStateSettings())
     val uiStateSettings: StateFlow<UiStateSettings> = _uiStateSettings
 
     fun setCosts(cost: Double) {
         viewModelScope.launch {
-            _uiStateSettings.value = UiStateSettings(isLoading = true)
+            _uiStateSettings.value = UiStateSettings()
             settingsUseCase.setCigaretteCost(cost)
                 .onSuccess {
                     _uiStateSettings.update { UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_COSTS) }
@@ -35,7 +36,7 @@ class SettingsViewModel(private val settingsUseCase: ISettingsUseCase) : ViewMod
 
     fun setSmokingHabits(cigarettesPerDay: Int, minutesPerCigarette: Int) {
         viewModelScope.launch {
-            _uiStateSettings.value = UiStateSettings(isLoading = true)
+            _uiStateSettings.value = UiStateSettings()
             settingsUseCase.setSmokingHabits(cigarettesPerDay, minutesPerCigarette)
                 .onSuccess {
                     _uiStateSettings.update { UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_CIGARETTES) }
@@ -52,7 +53,7 @@ class SettingsViewModel(private val settingsUseCase: ISettingsUseCase) : ViewMod
 
     fun setDate(date: Long) {
         viewModelScope.launch {
-            _uiStateSettings.value = UiStateSettings(isLoading = true)
+            _uiStateSettings.value = UiStateSettings()
             settingsUseCase.setDate(date)
                 .onSuccess {
                     _uiStateSettings.update { UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_DATE) }
@@ -69,7 +70,7 @@ class SettingsViewModel(private val settingsUseCase: ISettingsUseCase) : ViewMod
 
     fun setTime(time: String) {
         viewModelScope.launch {
-            _uiStateSettings.value = UiStateSettings(isLoading = true)
+            _uiStateSettings.value = UiStateSettings()
             settingsUseCase.setTime(time)
                 .onSuccess {
                     _uiStateSettings.update { UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_TIME) }

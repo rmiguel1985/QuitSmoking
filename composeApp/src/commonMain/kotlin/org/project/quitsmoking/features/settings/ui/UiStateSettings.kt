@@ -1,7 +1,6 @@
 package org.project.quitsmoking.features.settings.ui
 
 data class UiStateSettings(
-    val isLoading: Boolean = false,
     val errorMessage: ErrorMessage? = null,
     val successMessage: SuccessMessage? = null
 )

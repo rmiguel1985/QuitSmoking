@@ -121,8 +121,7 @@ fun SettingsScreen(
             stringResource(Res.string.settings_date_description),
             onClick = {
                 showDateDialog = true
-            },
-            testTag = "setting"
+            }
         ),
         SettingItem(
             Icons.Default.Timer,
@@ -319,6 +318,5 @@ data class SettingItem(
     val icon: ImageVector,
     val title: String,
     val description: String,
-    val testTag: String = "",
     val onClick: () -> Unit = {},
 )
