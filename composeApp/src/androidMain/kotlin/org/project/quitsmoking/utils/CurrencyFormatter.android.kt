@@ -1,8 +1,6 @@
 package org.project.quitsmoking.utils
 
 import java.text.NumberFormat
-import java.util.Currency
-import java.util.Locale.*
 
 internal class AndroidCurrencyFormatter : CurrencyFormatter {
     override fun format(
@@ -12,9 +10,7 @@ internal class AndroidCurrencyFormatter : CurrencyFormatter {
         maximumFractionDigits: Int,
     ): String {
         val format = if (withCurrencySymbol) {
-            NumberFormat.getCurrencyInstance().apply {
-                currency = Currency.getInstance(getDefault())
-            }
+            NumberFormat.getCurrencyInstance()
         } else {
             NumberFormat.getNumberInstance()
         }

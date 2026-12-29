@@ -115,13 +115,13 @@
     <!-- Costs Input Dialog -->
     <string name="costs_dialog_title_text">Costs</string>
     <string name="costs_dialog_label_text">Cigarette Cost</string>
-    <string name="costs_dialog_error_text">Please enter a number grater than 0</string>
+    <string name="costs_dialog_error_text">Please enter a number greater than 0</string>
 
     <!-- Smoking Habits Input Dialog -->
     <string name="smoking_habits_dialog_title_text">Smoking Habits</string>
     <string name="smoking_habits_dialog_cigarette_label_text">Cigarettes per day</string>
     <string name="smoking_habits_dialog_minutes_label_text">Minutes per cigarette</string>
-    <string name="smoking_habits_dialog_error_text">Please enter numbers grater than 0</string>
+    <string name="smoking_habits_dialog_error_text">Please enter numbers greater than 0</string>
 
     <!-- Time Picker -->
     <string name="time_picker_title_text">Select a Time</string>

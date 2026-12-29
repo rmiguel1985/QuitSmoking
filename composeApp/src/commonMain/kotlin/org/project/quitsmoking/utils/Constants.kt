@@ -18,7 +18,7 @@ object PreferenceKeys {
 
 object HealthRecoveryConstants {
     // Health
-    const val BLOOD_PRESSURE = 0.0139
+    const val BLOOD_PRESSURE = 20.0 / 1440 // 20 minutes, in days
     const val CARBON_MONOXIDE = 0.3333
     const val HEART_ATTACK = 1.0
     const val SENSE_OF_SMELL = 2.0
