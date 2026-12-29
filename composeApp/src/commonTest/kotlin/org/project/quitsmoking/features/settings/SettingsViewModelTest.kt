@@ -77,11 +77,11 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `setNumberOfCigarettes success`() = runTest {
-        everySuspend { useCase.setNumberOfCigarettes(10) } returns Result.success(Unit)
+    fun `setSmokingHabits success`() = runTest {
+        everySuspend { useCase.setSmokingHabits(10, 3) } returns Result.success(Unit)
 
         viewModel.uiStateSettings.test {
-            viewModel.setNumberOfCigarettes(10)
+            viewModel.setSmokingHabits(10, 3)
             advanceUntilIdle()
 
             assertEquals(UiStateSettings(isLoading = false), awaitItem())
@@ -95,47 +95,11 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `setNumberOfCigarettes error`() = runTest {
-        everySuspend { useCase.setNumberOfCigarettes(10) } returns Result.failure(Exception())
+    fun `setSmokingHabits error`() = runTest {
+        everySuspend { useCase.setSmokingHabits(10, 3) } returns Result.failure(Exception())
 
         viewModel.uiStateSettings.test {
-            viewModel.setNumberOfCigarettes(10)
-            advanceUntilIdle()
-
-            assertEquals(UiStateSettings(isLoading = false), awaitItem())
-            assertEquals(UiStateSettings(isLoading = true), awaitItem())
-            assertEquals(
-                UiStateSettings(errorMessage = ErrorMessage.ERROR_SAVING_CIGARETTES),
-                awaitItem()
-            )
-            cancelAndIgnoreRemainingEvents()
-        }
-    }
-
-    @Test
-    fun `setCigarettesPerMinute success`() = runTest {
-        everySuspend { useCase.seMinutesPerCigarette(3) } returns Result.success(Unit)
-
-        viewModel.uiStateSettings.test {
-            viewModel.setCigarettesPerMinute(3)
-            advanceUntilIdle()
-
-            assertEquals(UiStateSettings(isLoading = false), awaitItem())
-            assertEquals(UiStateSettings(isLoading = true), awaitItem())
-            assertEquals(
-                UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_CIGARETTES),
-                awaitItem()
-            )
-            cancelAndIgnoreRemainingEvents()
-        }
-    }
-
-    @Test
-    fun `setCigarettesPerMinute error`() = runTest {
-        everySuspend { useCase.seMinutesPerCigarette(3) } returns Result.failure(Exception())
-
-        viewModel.uiStateSettings.test {
-            viewModel.setCigarettesPerMinute(3)
+            viewModel.setSmokingHabits(10, 3)
             advanceUntilIdle()
 
             assertEquals(UiStateSettings(isLoading = false), awaitItem())

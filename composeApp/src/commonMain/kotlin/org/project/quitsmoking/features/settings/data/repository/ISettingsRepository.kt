@@ -10,8 +10,7 @@ interface ISettingsRepository {
     // Setters can remain granular for individual updates
     suspend fun updateQuitDate(date: Long): Result<Unit>
     suspend fun updateQuitTime(time: String): Result<Unit>
-    suspend fun updateDailyCigaretteCount(numberOfCigarettes: Int): Result<Unit>
-    suspend fun updateMinutesPerCigarette(minutesPerCigarette: Int): Result<Unit>
+    suspend fun updateSmokingHabits(cigarettesPerDay: Int, minutesPerCigarette: Int): Result<Unit>
     suspend fun updateCigaretteCost(cost: Double): Result<Unit>
     fun isFirstRun(): Flow<Boolean>
     suspend fun setFirstRun(isFirstRun: Boolean): Result<Unit>

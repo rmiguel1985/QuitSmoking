@@ -79,31 +79,13 @@ class SettingsUseCaseTest {
     }
 
     @Test
-    fun `setNumberOfCigarettes delegates to repository and returns success`() = runTest {
-        // Given
-        val count = 20
-        everySuspend { repository.updateDailyCigaretteCount(count) } returns Result.success(Unit)
+    fun `setSmokingHabits delegates to repository and returns success`() = runTest {
+        everySuspend { repository.updateSmokingHabits(20, 7) } returns Result.success(Unit)
 
-        // When
-        val result = useCase.setNumberOfCigarettes(count)
+        val result = useCase.setSmokingHabits(20, 7)
 
-        // Then
         assertTrue(result.isSuccess)
-        verifySuspend { repository.updateDailyCigaretteCount(count) }
-    }
-
-    @Test
-    fun `seMinutesPerCigarette delegates to repository and returns success`() = runTest {
-        // Given
-        val minutes = 7
-        everySuspend { repository.updateMinutesPerCigarette(minutes) } returns Result.success(Unit)
-
-        // When
-        val result = useCase.seMinutesPerCigarette(minutes)
-
-        // Then
-        assertTrue(result.isSuccess)
-        verifySuspend { repository.updateMinutesPerCigarette(minutes) }
+        verifySuspend { repository.updateSmokingHabits(20, 7) }
     }
 
     @Test
