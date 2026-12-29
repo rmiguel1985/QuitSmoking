@@ -60,9 +60,13 @@ import quitsmoking.composeapp.generated.resources.settings_costs_title
 import quitsmoking.composeapp.generated.resources.settings_date_description
 import quitsmoking.composeapp.generated.resources.settings_date_title
 import quitsmoking.composeapp.generated.resources.settings_error_saving_cigarettes
+import quitsmoking.composeapp.generated.resources.settings_success_saved_cigarettes
 import quitsmoking.composeapp.generated.resources.settings_error_saving_costs
+import quitsmoking.composeapp.generated.resources.settings_success_saved_costs
 import quitsmoking.composeapp.generated.resources.settings_error_saving_date
+import quitsmoking.composeapp.generated.resources.settings_success_saved_date
 import quitsmoking.composeapp.generated.resources.settings_error_saving_time
+import quitsmoking.composeapp.generated.resources.settings_success_saved_time
 import quitsmoking.composeapp.generated.resources.settings_first_run_banner
 import quitsmoking.composeapp.generated.resources.settings_smoke_description
 import quitsmoking.composeapp.generated.resources.settings_smoke_title
@@ -92,15 +96,15 @@ fun SettingsScreen(
 
     LaunchedEffect(currentErrorMessage) {
         if (currentErrorMessage != null && errorMessageText != null) {
-            viewModel.clearUiStateSettings()
             snackBarHostState.showSnackbar(errorMessageText)
+            viewModel.clearUiStateSettings()
         }
     }
 
     LaunchedEffect(currentSuccessMessage) {
         if (currentSuccessMessage != null && successMessageText != null) {
-            viewModel.clearUiStateSettings()
             snackBarHostState.showSnackbar(successMessageText)
+            viewModel.clearUiStateSettings()
         }
     }
 
@@ -152,7 +156,7 @@ fun SettingsScreen(
                 hostState = snackBarHostState,
                 snackbar = { data ->
                     val backgroundColor = when {
-                        uiStateSettings.errorMessage != null -> MaterialTheme.colorScheme.error
+                        uiStateSettings.errorMessage != null -> MaterialTheme.colorScheme.errorContainer
                         uiStateSettings.successMessage != null -> MaterialTheme.colorScheme.onSecondary
                         else -> MaterialTheme.colorScheme.surfaceVariant
                     }
@@ -160,7 +164,11 @@ fun SettingsScreen(
                     Snackbar(
                         snackbarData = data,
                         containerColor = backgroundColor,
-                        contentColor = MaterialTheme.colorScheme.tertiary
+                        contentColor = if (uiStateSettings.errorMessage != null) {
+                            MaterialTheme.colorScheme.onErrorContainer
+                        } else {
+                            MaterialTheme.colorScheme.tertiary
+                        }
                     )
                 }
             )
@@ -271,10 +279,10 @@ fun ErrorMessage.getErrorMessage(): String = when (this) {
 
 @Composable
 fun SuccessMessage.getSuccessMessage(): String = when (this) {
-    SuccessMessage.SUCCESS_SAVED_COSTS -> "Costs saved successfully"
-    SuccessMessage.SUCCESS_SAVED_CIGARETTES -> "Cigarettes saved successfully"
-    SuccessMessage.SUCCESS_SAVED_TIME -> "Time saved successfully"
-    SuccessMessage.SUCCESS_SAVED_DATE -> "Date saved successfully"
+    SuccessMessage.SUCCESS_SAVED_COSTS -> stringResource(Res.string.settings_success_saved_costs)
+    SuccessMessage.SUCCESS_SAVED_CIGARETTES -> stringResource(Res.string.settings_success_saved_cigarettes)
+    SuccessMessage.SUCCESS_SAVED_TIME -> stringResource(Res.string.settings_success_saved_time)
+    SuccessMessage.SUCCESS_SAVED_DATE -> stringResource(Res.string.settings_success_saved_date)
 }
 
 @Composable

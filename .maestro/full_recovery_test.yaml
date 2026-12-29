@@ -50,6 +50,7 @@ tags:
 - eraseText: 5
 - inputText: "0.35"
 - tapOn: "Save"
+- assertVisible: "Costs saved successfully"
 
 # ══════════════════════════════════════════════════════════════════════════════
 # OVERVIEW SCREEN — verify persisted data and computed statistics

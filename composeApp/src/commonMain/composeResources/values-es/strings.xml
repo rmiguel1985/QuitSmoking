@@ -60,6 +60,10 @@
     <string name="settings_error_saving_cigarettes">Error al guardar el número de cigarrillos</string>
     <string name="settings_error_saving_time">Error al guardar la hora</string>
     <string name="settings_error_saving_date">Error al guardar la fecha</string>
+    <string name="settings_success_saved_costs">Costos guardados correctamente</string>
+    <string name="settings_success_saved_cigarettes">Cigarrillos guardados correctamente</string>
+    <string name="settings_success_saved_time">Hora guardada correctamente</string>
+    <string name="settings_success_saved_date">Fecha guardada correctamente</string>
     <string name="settings_first_run_banner">Para empezar a utilizar la aplicación, añade la fecha y la hora en que dejaste de fumar, tus hábitos de consumo y los costes.</string>
 
     <!-- Health Screen -->

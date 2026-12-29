@@ -1,7 +1,6 @@
 package org.project.quitsmoking.utils
 
 import androidx.compose.runtime.Composable
-import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 sealed interface UiText {
@@ -16,12 +15,6 @@ sealed interface UiText {
         return when (this) {
             is DynamicString -> value
             is StringResource -> stringResource(resId, *args)
-        }
-    }
-    suspend fun asStringForSuspend(): String {
-        return when (this) {
-            is DynamicString -> value
-            is StringResource -> getString(resId, *args)
         }
     }
 }

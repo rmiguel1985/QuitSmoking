@@ -25,6 +25,10 @@ import quitsmoking.composeapp.generated.resources.costs_dialog_error_text
 import quitsmoking.composeapp.generated.resources.costs_dialog_label_text
 import quitsmoking.composeapp.generated.resources.costs_dialog_title_text
 
+// Comma too: it is the decimal separator in Spanish and Catalan.
+internal fun parseCost(text: String): Double? =
+    text.replace(',', '.').toDoubleOrNull()?.takeIf { it > 0 }
+
 @Composable
 fun CostsInputDialog(
     onDismissRequest: () -> Unit,
@@ -38,9 +42,9 @@ fun CostsInputDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
             TextButton(onClick = {
-                val cigs = cigarettesPerDay.toDoubleOrNull()
+                val cigs = parseCost(cigarettesPerDay)
 
-                if (cigs != null && cigs > 0) {
+                if (cigs != null) {
                     onSave(cigs)
                 } else {
                     isError = true
@@ -66,7 +70,7 @@ fun CostsInputDialog(
                         isError = false
                     },
                     label = { Text(stringResource(Res.string.costs_dialog_label_text)) },
-                    keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Number),
+                    keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Decimal),
                     isError = isError,
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
