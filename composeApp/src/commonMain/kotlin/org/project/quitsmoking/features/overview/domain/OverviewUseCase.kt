@@ -29,11 +29,11 @@ class OverviewUseCase @OptIn(ExperimentalTime::class) constructor(
 
             val stopSmokingLocalDateTime = quitDateTime(statistics.quitTimestamp, statistics.quitTime)
 
-            val instant = clock.now()
             val quitInstant = stopSmokingLocalDateTime.toInstant(currentZone)
+            // A quit moment still in the future counts as zero time, not negative
+            val instant = maxOf(clock.now(), quitInstant)
             val periodSinceQuit = quitInstant.periodUntil(instant, currentZone)
-            val elapsedDays = (instant - quitInstant).inWholeMilliseconds
-                .coerceAtLeast(0L) / MILLIS_PER_DAY
+            val elapsedDays = (instant - quitInstant).inWholeMilliseconds / MILLIS_PER_DAY
             val (savedTime, savedTimeUnit) = calculateSavedTime(
                 timeSpendByCigarette = statistics.minutesPerCigarette.toDouble(),
                 numberOfCigarettes = statistics.dailyCigaretteCount.toDouble(),

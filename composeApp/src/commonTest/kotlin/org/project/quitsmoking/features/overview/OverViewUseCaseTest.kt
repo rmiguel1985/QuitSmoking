@@ -187,6 +187,34 @@ class OverViewUseCaseTest {
         }
     }
 
+    @Test
+    fun `getStatistics should show zeros while the quit moment is in the future`() = runTest {
+        val quit = LocalDateTime(2026, 9, 24, 15, 45)
+        val useCase = useCase(
+            quit = quit,
+            now = quit.toInstant(TimeZone.currentSystemDefault()) - 1.days - 2.hours - 5.minutes,
+            dailyCigaretteCount = 5,
+            minutesPerCigarette = 5,
+            costPerCigarette = 0.35,
+        )
+
+        useCase.getStatistics().test {
+            val item = awaitItem()
+
+            assertEquals("2026-09-24", item.date)
+            assertEquals("0", item.notSmokedSinceYears)
+            assertEquals("0", item.notSmokedSinceMonths)
+            assertEquals("0", item.notSmokedSinceDays)
+            assertEquals("0", item.notSmokedSinceHours)
+            assertEquals("0", item.notSmokedSinceMinutes)
+            assertEquals(0, item.savedCigarettes)
+            assertEquals(0.0, item.savedMoney)
+            assertEquals(0.0, item.savedTime)
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
     private fun useCase(
         quit: LocalDateTime,
         now: Instant,
