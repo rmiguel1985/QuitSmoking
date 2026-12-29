@@ -1,5 +1,7 @@
 package org.project.quitsmoking.features.settings
 
+import kotlinx.coroutines.delay
+import dev.mokkery.answering.calls
 import app.cash.turbine.test
 import dev.mokkery.answering.returns
 import dev.mokkery.everySuspend
@@ -41,15 +43,35 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `setCosts emits loading then success`() = runTest {
+    fun `a new save clears the previous message first`() = runTest {
+        // The delay keeps the empty state and the result from merging into one emission
+        everySuspend { useCase.setCigaretteCost(5.0) } calls {
+            delay(1)
+            Result.success(Unit)
+        }
+        val saved = UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_COSTS)
+
+        viewModel.uiStateSettings.test {
+            assertEquals(UiStateSettings(), awaitItem())
+            viewModel.setCosts(5.0)
+            assertEquals(saved, awaitItem())
+
+            viewModel.setCosts(5.0)
+            assertEquals(UiStateSettings(), awaitItem())
+            assertEquals(saved, awaitItem())
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `setCosts emits success`() = runTest {
         everySuspend { useCase.setCigaretteCost(5.0) } returns Result.success(Unit)
 
         viewModel.uiStateSettings.test {
             viewModel.setCosts(5.0)
             advanceUntilIdle()
 
-            assertEquals(UiStateSettings(isLoading = false), awaitItem())
-            assertEquals(UiStateSettings(isLoading = true), awaitItem())
+            assertEquals(UiStateSettings(), awaitItem())
             assertEquals(
                 UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_COSTS),
                 awaitItem()
@@ -59,15 +81,14 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `setCosts emits loading then error`() = runTest {
+    fun `setCosts emits error`() = runTest {
         everySuspend { useCase.setCigaretteCost(5.0) } returns Result.failure(Exception())
 
         viewModel.uiStateSettings.test {
             viewModel.setCosts(5.0)
             advanceUntilIdle()
 
-            assertEquals(UiStateSettings(isLoading = false), awaitItem())
-            assertEquals(UiStateSettings(isLoading = true), awaitItem())
+            assertEquals(UiStateSettings(), awaitItem())
             assertEquals(
                 UiStateSettings(errorMessage = ErrorMessage.ERROR_SAVING_COSTS),
                 awaitItem()
@@ -84,8 +105,7 @@ class SettingsViewModelTest {
             viewModel.setSmokingHabits(10, 3)
             advanceUntilIdle()
 
-            assertEquals(UiStateSettings(isLoading = false), awaitItem())
-            assertEquals(UiStateSettings(isLoading = true), awaitItem())
+            assertEquals(UiStateSettings(), awaitItem())
             assertEquals(
                 UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_CIGARETTES),
                 awaitItem()
@@ -102,8 +122,7 @@ class SettingsViewModelTest {
             viewModel.setSmokingHabits(10, 3)
             advanceUntilIdle()
 
-            assertEquals(UiStateSettings(isLoading = false), awaitItem())
-            assertEquals(UiStateSettings(isLoading = true), awaitItem())
+            assertEquals(UiStateSettings(), awaitItem())
             assertEquals(
                 UiStateSettings(errorMessage = ErrorMessage.ERROR_SAVING_CIGARETTES),
                 awaitItem()
@@ -120,8 +139,7 @@ class SettingsViewModelTest {
             viewModel.setDate(1234L)
             advanceUntilIdle()
 
-            assertEquals(UiStateSettings(isLoading = false), awaitItem())
-            assertEquals(UiStateSettings(isLoading = true), awaitItem())
+            assertEquals(UiStateSettings(), awaitItem())
             assertEquals(
                 UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_DATE),
                 awaitItem()
@@ -138,8 +156,7 @@ class SettingsViewModelTest {
             viewModel.setDate(1234L)
             advanceUntilIdle()
 
-            assertEquals(UiStateSettings(isLoading = false), awaitItem())
-            assertEquals(UiStateSettings(isLoading = true), awaitItem())
+            assertEquals(UiStateSettings(), awaitItem())
             assertEquals(
                 UiStateSettings(errorMessage = ErrorMessage.ERROR_SAVING_DATE),
                 awaitItem()
@@ -156,8 +173,7 @@ class SettingsViewModelTest {
             viewModel.setTime("10:00")
             advanceUntilIdle()
 
-            assertEquals(UiStateSettings(isLoading = false), awaitItem())
-            assertEquals(UiStateSettings(isLoading = true), awaitItem())
+            assertEquals(UiStateSettings(), awaitItem())
             assertEquals(
                 UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_TIME),
                 awaitItem()
@@ -174,8 +190,7 @@ class SettingsViewModelTest {
             viewModel.setTime("10:00")
             advanceUntilIdle()
 
-            assertEquals(UiStateSettings(isLoading = false), awaitItem())
-            assertEquals(UiStateSettings(isLoading = true), awaitItem())
+            assertEquals(UiStateSettings(), awaitItem())
             assertEquals(
                 UiStateSettings(errorMessage = ErrorMessage.ERROR_SAVING_TIME),
                 awaitItem()
@@ -192,8 +207,7 @@ class SettingsViewModelTest {
             viewModel.setTime("10:00")
             advanceUntilIdle()
 
-            assertEquals(UiStateSettings(isLoading = false), awaitItem())
-            assertEquals(UiStateSettings(isLoading = true), awaitItem())
+            assertEquals(UiStateSettings(), awaitItem())
 
             assertEquals(
                 UiStateSettings(successMessage = SuccessMessage.SUCCESS_SAVED_TIME),
