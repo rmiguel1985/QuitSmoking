@@ -46,7 +46,7 @@ fun SmokingHabitsInputDialog(
                 val cigs = cigarettesPerDay.toIntOrNull() ?: -1
                 val minutes = minutesPerCigarette.toIntOrNull() ?: -1
 
-                if (cigs >= 0 && minutes > 0) {
+                if (cigs > 0 && minutes > 0) {
                     onSave(cigs, minutes)
                 } else {
                     isError = true
