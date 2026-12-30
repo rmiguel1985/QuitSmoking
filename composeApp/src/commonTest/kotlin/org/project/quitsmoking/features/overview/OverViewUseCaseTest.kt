@@ -10,7 +10,7 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.toInstant
-import org.project.quitsmoking.features.overview.data.repository.IOverviewRepository
+import org.project.quitsmoking.features.settings.data.repository.ISettingsRepository
 import org.project.quitsmoking.features.overview.domain.OverviewUseCase
 import org.project.quitsmoking.features.overview.domain.entities.SavedTimeUnit
 import org.project.quitsmoking.features.settings.data.model.SettingsModel
@@ -226,8 +226,8 @@ class OverViewUseCaseTest {
         val clock = mock<Clock> {
             every { now() } returns now
         }
-        val repository = mock<IOverviewRepository> {
-            every { statistics } returns flowOf(
+        val repository = mock<ISettingsRepository> {
+            every { settings } returns flowOf(
                 SettingsModel(
                     // Saved as the date picker does: midnight UTC of the chosen day
                     quitTimestamp = quit.date.atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds(),

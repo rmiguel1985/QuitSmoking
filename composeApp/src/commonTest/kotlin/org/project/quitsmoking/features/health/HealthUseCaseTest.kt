@@ -13,7 +13,8 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
-import org.project.quitsmoking.features.health.data.repository.IHealthRepository
+import org.project.quitsmoking.features.settings.data.repository.ISettingsRepository
+import org.project.quitsmoking.features.settings.data.model.SettingsModel
 import org.project.quitsmoking.features.health.domain.HealthUseCase
 import org.project.quitsmoking.utils.HealthRecoveryConstants.BREATHING
 import org.project.quitsmoking.utils.HealthRecoveryConstants.CAPACITY
@@ -33,7 +34,7 @@ import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)
 class HealthUseCaseTest {
-    private lateinit var repository: IHealthRepository
+    private lateinit var repository: ISettingsRepository
     private lateinit var clock: Clock
     private lateinit var useCase: HealthUseCase
     private val zone = TimeZone.currentSystemDefault()
@@ -41,12 +42,17 @@ class HealthUseCaseTest {
 
     @BeforeTest
     fun setUp() {
-        repository = mock<IHealthRepository> {
-            // Saved as the date picker does: midnight UTC of the chosen day
-            every { getQuitDate() } returns flowOf(
-                LocalDate(2022, 11, 28).atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds()
+        repository = mock<ISettingsRepository> {
+            every { settings } returns flowOf(
+                SettingsModel(
+                    // Saved as the date picker does: midnight UTC of the chosen day
+                    quitTimestamp = LocalDate(2022, 11, 28).atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds(),
+                    quitTime = "23:00",
+                    dailyCigaretteCount = 0,
+                    minutesPerCigarette = 0,
+                    costPerCigarette = 0.0,
+                )
             )
-            every { getQuitTime() } returns flowOf("23:00")
         }
 
         clock = mock<Clock>()
