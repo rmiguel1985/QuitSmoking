@@ -14,7 +14,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
@@ -35,9 +35,9 @@ fun SmokingHabitsInputDialog(
     initialCigarettesPerDay: String = "",
     initialMinutesPerCigarette: String = ""
 ) {
-    var cigarettesPerDay by remember { mutableStateOf(initialCigarettesPerDay) }
-    var minutesPerCigarette by remember { mutableStateOf(initialMinutesPerCigarette) }
-    var isError by remember { mutableStateOf(false) }
+    var cigarettesPerDay by rememberSaveable { mutableStateOf(initialCigarettesPerDay) }
+    var minutesPerCigarette by rememberSaveable { mutableStateOf(initialMinutesPerCigarette) }
+    var isError by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismissRequest,

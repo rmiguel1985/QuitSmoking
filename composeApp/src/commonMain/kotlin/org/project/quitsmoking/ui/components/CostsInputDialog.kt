@@ -12,7 +12,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
@@ -35,8 +35,8 @@ fun CostsInputDialog(
     onSave: (cost: Double) -> Unit,
     initialCost: String = ""
 ) {
-    var cigarettesPerDay by remember { mutableStateOf(initialCost) }
-    var isError by remember { mutableStateOf(false) }
+    var cigarettesPerDay by rememberSaveable { mutableStateOf(initialCost) }
+    var isError by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismissRequest,

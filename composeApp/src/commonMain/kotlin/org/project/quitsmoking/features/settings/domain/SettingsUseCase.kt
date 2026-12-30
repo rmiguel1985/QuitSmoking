@@ -23,9 +23,10 @@ class SettingsUseCase(private val repository: ISettingsRepository) : ISettingsUs
     override suspend fun setCigaretteCost(cost: Double): Result<Unit> =
         repository.updateCigaretteCost(cost)
 
-    override suspend fun consumeFirstRun(): Boolean {
-        val isFirstRun = repository.isFirstRun().first()
-        if (!isFirstRun) return false
-        return repository.setFirstRun(false).isSuccess
+    override suspend fun consumeFirstRun(onFirstRun: () -> Unit) {
+        if (!repository.isFirstRun().first()) return
+        // Saved only after the action: if the screen is rebuilt meanwhile, it runs again instead of being lost.
+        onFirstRun()
+        repository.setFirstRun(false)
     }
 }

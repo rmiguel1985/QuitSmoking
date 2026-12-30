@@ -15,6 +15,9 @@ tags:
 
 # ── 1. Launch with clean state ───────────────────────────────────────────────
 # On first run the app auto-navigates to the Settings screen.
+# A run that failed while rotated leaves the device in landscape.
+- setOrientation: PORTRAIT
+
 - launchApp:
     clearState: true
 
@@ -31,8 +34,12 @@ tags:
 # ── 3. Set quit time: 00:00 ─────────────────────────────────────────────────
 # Clock face numbers are a single canvas — no individual accessibility nodes.
 # Just confirm the default 00:00; any non-blank value satisfies isConfigured.
+# Opened in landscape: the picker's buttons must stay on screen.
+- setOrientation: LANDSCAPE_LEFT
 - tapOn: "Time"
+- assertVisible: "Cancel"
 - tapOn: "OK"
+- setOrientation: PORTRAIT
 
 # ── 4. Set smoking habits: 20 cigs/day, 5 min/cig ──────────────────────────
 - tapOn: "Smoke habits"
@@ -42,6 +49,11 @@ tags:
 - tapOn: "Minutes per cigarette"
 - eraseText: 5
 - inputText: "5"
+# An open dialog and what was typed in it must survive rotation.
+- setOrientation: LANDSCAPE_LEFT
+- assertVisible: "Smoking Habits"
+- assertVisible: "20"
+- setOrientation: PORTRAIT
 - tapOn: "Save"
 
 # ── 5. Set costs: 0.35 per cigarette ────────────────────────────────────────
