@@ -8,6 +8,8 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
@@ -47,7 +49,7 @@ fun DatePicker(
         Column {
             DatePicker(
                 state = datePickerState,
-                modifier = Modifier
+                modifier = Modifier.verticalScroll(rememberScrollState())
             )
         }
     }

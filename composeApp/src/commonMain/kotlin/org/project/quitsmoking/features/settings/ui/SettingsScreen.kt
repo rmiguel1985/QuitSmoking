@@ -34,6 +34,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,10 +83,10 @@ fun SettingsScreen(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val uiStateSettings by viewModel.uiStateSettings.collectAsStateWithLifecycle()
 
-    var showDateDialog by remember { mutableStateOf(false) }
-    var showTimeDialog by remember { mutableStateOf(false) }
-    var showCigaretteDialog by remember { mutableStateOf(false) }
-    var showCostsDialog by remember { mutableStateOf(false) }
+    var showDateDialog by rememberSaveable { mutableStateOf(false) }
+    var showTimeDialog by rememberSaveable { mutableStateOf(false) }
+    var showCigaretteDialog by rememberSaveable { mutableStateOf(false) }
+    var showCostsDialog by rememberSaveable { mutableStateOf(false) }
     val snackBarHostState = remember { SnackbarHostState() }
 
     val currentErrorMessage = uiStateSettings.errorMessage
