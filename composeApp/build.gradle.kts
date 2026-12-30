@@ -95,20 +95,12 @@ kotlin {
             implementation(libs.androidx.datastore)
             implementation(libs.androidx.datastore.preferences)
 
-            // Coroutines
-            implementation(libs.kotlinx.coroutines.test)
-
             // Navigation
             implementation(libs.androidx.navigation.compose)
 
-            // Turbine
-            implementation(libs.turbine)
-
             // Material Design 3
-            implementation(compose.material3)
             implementation(compose.material3AdaptiveNavigationSuite)
             implementation(compose.materialIconsExtended)
-            implementation(compose.material3AdaptiveNavigationSuite)
             implementation(libs.material3.adaptive)
 
             // Splash
@@ -118,6 +110,8 @@ kotlin {
             implementation(libs.kotlin.test)
             implementation(libs.junit)
             implementation(libs.koin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.turbine)
         }
     }
 }
