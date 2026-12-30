@@ -1,5 +1,6 @@
 package org.project.quitsmoking.features.settings
 
+import dev.mokkery.answering.calls
 import dev.mokkery.answering.returns
 import dev.mokkery.every
 import dev.mokkery.everySuspend
@@ -16,6 +17,7 @@ import org.project.quitsmoking.features.settings.domain.SettingsUseCase
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -103,43 +105,38 @@ class SettingsUseCaseTest {
     }
 
     @Test
-    fun `consumeFirstRun sets flag to false and returns true on first run`() = runTest {
-        // Given
+    fun `consumeFirstRun runs the action before saving the flag`() = runTest {
+        val events = mutableListOf<String>()
         every { repository.isFirstRun() } returns flowOf(true)
-        everySuspend { repository.setFirstRun(false) } returns Result.success(Unit)
+        everySuspend { repository.setFirstRun(false) } calls {
+            events += "saved"
+            Result.success(Unit)
+        }
 
-        // When
-        val result = useCase.consumeFirstRun()
+        useCase.consumeFirstRun { events += "action" }
 
-        // Then
-        assertTrue(result)
-        verifySuspend { repository.setFirstRun(false) }
+        assertEquals(listOf("action", "saved"), events)
     }
 
     @Test
-    fun `consumeFirstRun returns false and does not write when already consumed`() = runTest {
-        // Given
+    fun `consumeFirstRun does nothing when already consumed`() = runTest {
         every { repository.isFirstRun() } returns flowOf(false)
+        var ran = false
 
-        // When
-        val result = useCase.consumeFirstRun()
+        useCase.consumeFirstRun { ran = true }
 
-        // Then
-        assertFalse(result)
+        assertFalse(ran)
         verifySuspend(VerifyMode.exactly(0)) { repository.setFirstRun(false) }
     }
 
     @Test
-    fun `consumeFirstRun returns false when writing the flag fails`() = runTest {
-        // Given
+    fun `consumeFirstRun stays pending when the action does not finish`() = runTest {
         every { repository.isFirstRun() } returns flowOf(true)
-        everySuspend { repository.setFirstRun(false) } returns Result.failure(IllegalStateException())
 
-        // When
-        val result = useCase.consumeFirstRun()
+        assertFailsWith<IllegalStateException> {
+            useCase.consumeFirstRun { throw IllegalStateException() }
+        }
 
-        // Then
-        assertFalse(result)
-        verifySuspend { repository.setFirstRun(false) }
+        verifySuspend(VerifyMode.exactly(0)) { repository.setFirstRun(false) }
     }
 }

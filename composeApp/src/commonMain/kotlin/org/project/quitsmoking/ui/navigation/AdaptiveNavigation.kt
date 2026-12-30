@@ -35,7 +35,7 @@ fun AdaptiveNavigation() {
     val navBackStackEntry = navController.currentBackStackEntryAsState()
 
     LaunchedEffect(Unit) {
-        if (settingsUseCase.consumeFirstRun()) {
+        settingsUseCase.consumeFirstRun {
             navController.navigate(AppDestination.Settings) {
                 popUpTo(navController.graph.findStartDestination().id) {
                     saveState = true

@@ -9,5 +9,5 @@ interface ISettingsUseCase {
     suspend fun setTime(time: String): Result<Unit>
     suspend fun setSmokingHabits(cigarettesPerDay: Int, minutesPerCigarette: Int): Result<Unit>
     suspend fun setCigaretteCost(cost: Double): Result<Unit>
-    suspend fun consumeFirstRun(): Boolean
+    suspend fun consumeFirstRun(onFirstRun: () -> Unit)
 }

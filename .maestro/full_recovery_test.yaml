@@ -34,8 +34,12 @@ tags:
 # ── 3. Set quit time: 00:00 ─────────────────────────────────────────────────
 # Clock face numbers are a single canvas — no individual accessibility nodes.
 # Just confirm the default 00:00; any non-blank value satisfies isConfigured.
+# Opened in landscape: the picker's buttons must stay on screen.
+- setOrientation: LANDSCAPE_LEFT
 - tapOn: "Time"
+- assertVisible: "Cancel"
 - tapOn: "OK"
+- setOrientation: PORTRAIT
 
 # ── 4. Set smoking habits: 20 cigs/day, 5 min/cig ──────────────────────────
 - tapOn: "Smoke habits"
