@@ -132,6 +132,8 @@ jobs:
 
       # --- 8. Push badge JSON to badges branch ---
       - name: Push badge to badges branch
+        # Pull requests from forks get a read-only token, so the push would fail the whole check
+        if: github.event.pull_request.head.repo.full_name == github.repository
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
