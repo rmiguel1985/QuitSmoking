@@ -123,6 +123,20 @@ class SettingsDiskDataSourceTest {
     }
 
     @Test
+    fun `getQuitDate returns 0 when key does not exist`() = runTest {
+        every { dataStore.data } returns flowOf(preferencesOf())
+
+        assertEquals(0L, dataSource.getQuitDate().first())
+    }
+
+    @Test
+    fun `getQuitTime returns empty string when key does not exist`() = runTest {
+        every { dataStore.data } returns flowOf(preferencesOf())
+
+        assertEquals("", dataSource.getQuitTime().first())
+    }
+
+    @Test
     fun `setQuitDate calls edit successfully`() = runTest {
         // Given
         val date = 1669676400000L

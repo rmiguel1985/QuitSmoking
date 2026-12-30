@@ -7,7 +7,7 @@ import kotlinx.datetime.periodUntil
 import kotlinx.datetime.toInstant
 import org.project.quitsmoking.features.overview.domain.entities.OverviewModel
 import org.project.quitsmoking.features.overview.domain.entities.SavedTimeUnit
-import org.project.quitsmoking.features.overview.data.repository.IOverviewRepository
+import org.project.quitsmoking.features.settings.data.repository.ISettingsRepository
 import org.project.quitsmoking.utils.quitDateTime
 import kotlin.math.roundToInt
 import kotlin.math.truncate
@@ -16,12 +16,12 @@ import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)
 class OverviewUseCase @OptIn(ExperimentalTime::class) constructor(
-    private val repository: IOverviewRepository,
+    private val repository: ISettingsRepository,
     private val clock: Clock
 ) :
     IOverviewUseCase {
     override fun getStatistics(): Flow<OverviewModel> =
-        repository.statistics.map { statistics ->
+        repository.settings.map { statistics ->
 
             if (statistics.quitTimestamp == 0L) return@map OverviewModel()
 

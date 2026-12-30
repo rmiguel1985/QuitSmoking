@@ -1,11 +1,11 @@
 package org.project.quitsmoking.features.health.domain
 
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import org.project.quitsmoking.features.health.domain.model.HealthModel
-import org.project.quitsmoking.features.health.data.repository.IHealthRepository
+import org.project.quitsmoking.features.settings.data.repository.ISettingsRepository
 import org.project.quitsmoking.utils.HealthRecoveryConstants.BLOOD_PRESSURE
 import org.project.quitsmoking.utils.HealthRecoveryConstants.BREATHING
 import org.project.quitsmoking.utils.HealthRecoveryConstants.CAPACITY
@@ -25,20 +25,17 @@ import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)
 class HealthUseCase(
-    private val repository: IHealthRepository,
+    private val repository: ISettingsRepository,
     private val clock: Clock
 ) : IHealthUseCase {
 
     override fun getHealthStatistics(): Flow<HealthModel> =
-        combine(
-            repository.getQuitDate(),
-            repository.getQuitTime(),
-        ) { date, time ->
-            if (date == 0L) return@combine HealthModel()
+        repository.settings.map { settings ->
+            if (settings.quitTimestamp == 0L) return@map HealthModel()
 
             val currentZone = TimeZone.currentSystemDefault()
 
-            val stopSmokingLocalDateTime = quitDateTime(date, time)
+            val stopSmokingLocalDateTime = quitDateTime(settings.quitTimestamp, settings.quitTime)
             val instant = clock.now()
 
             val quitInstant = stopSmokingLocalDateTime.toInstant(currentZone)
