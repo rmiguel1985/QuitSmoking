@@ -131,7 +131,7 @@ android {
     productFlavors {
         create("play") {
             dimension = "store"
-            applicationId = "dev.quitsmoking.play"
+            applicationId = "dev.quitsmoking.playstore"
         }
         create("fdroid") {
             dimension = "store"
